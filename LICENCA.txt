@@ -1,0 +1,7 @@
+Copyright (c) 2026 joaoarb1306. Todos os direitos reservados.
+
+O código, os textos, os desenhos e os ícones deste projeto são obra protegida pela Lei 9.609/1998 e pela Lei 9.610/1998.
+Estar em um endereço público não dá licença. É proibido copiar, modificar, distribuir, publicar ou criar obra derivada, no
+todo ou em parte, sem autorização por escrito.
+
+As fontes na pasta "caderno/fontes" pertencem aos seus autores e seguem a SIL Open Font License 1.1 (caderno/fontes/LICENCAS.txt).
