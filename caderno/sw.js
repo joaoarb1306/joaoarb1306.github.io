@@ -1,5 +1,5 @@
 const BASE="/caderno/";
-const CASCA='caderno-casca-2',PAGINA='caderno-pagina',meu=n=>n.startsWith('caderno-')||n==='casca-1'||n==='pagina';
+const CASCA='caderno-casca-3',PAGINA='caderno-pagina',meu=n=>n.startsWith('caderno-')||n==='casca-1'||n==='pagina';
 const FIXOS=[BASE+'manifest.webmanifest',BASE+'icones/icone-192.png',
   ...['mynerve-latin','mynerve-latin-ext','patrick-hand-latin','patrick-hand-latin-ext','sue-ellen-francisco-latin','sue-ellen-francisco-extra'].map(f=>`${BASE}fontes/${f}.woff2`)];
 const versao=t=>+(t.match(/<meta name="versao" content="(\d+)">/)?.[1]||0),inteira=t=>t.includes('<!--fim-do-caderno-->');
@@ -7,7 +7,7 @@ const nota=t=>{const m=t.match(/<meta name="novidade" content="([^"]*)">/);retur
 const resposta=t=>new Response(t,{headers:{'content-type':'text/html; charset=utf-8','content-security-policy':"base-uri 'none'; object-src 'none'; frame-ancestors 'none'"}});
 
 self.addEventListener('install',e=>e.waitUntil((async()=>{
-  await(await caches.open(CASCA)).addAll(FIXOS);
+  await(await caches.open(CASCA)).addAll(FIXOS.map(u=>new Request(u,{cache:'no-cache'})));
   const p=await caches.open(PAGINA);
   if(!await p.match(BASE)){const t=await(await fetch(BASE,{cache:'reload'})).text();if(inteira(t))await p.put(BASE,resposta(t))}
   await self.skipWaiting()})()));
